@@ -98,6 +98,9 @@ Lynis reported a hardening index of `75`. Its three warnings were:
   found under uploads.
 - Private vulnerability reporting is enabled for this repository; Secret
   Scanning and Dependabot have zero open alerts.
+- Image publication is limited to `master`: each immutable ARM64 tag must pass
+  Trivy before `latest` is promoted. Weekly maintenance also re-scans the four
+  image references actually deployed on the VM.
 
 ## Remaining Risks
 

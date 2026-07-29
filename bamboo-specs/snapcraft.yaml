@@ -110,13 +110,7 @@
                     -f ./docker/snapcraft.Dockerfile \
                     .
 
-'triggers':
-    # Don't use minute values that end with a zero or a five as these are often
-    # used in CI and so resources during these minutes can be quite busy.
-    #
-    # NOTE: The time is chosen to be exactly one hour after the main release
-    # build as defined as in release.yaml.
-  - 'cron': '0 42 14 ? * MON-FRI *'
+'triggers': []
 'branches':
     'create': 'manually'
     'delete':

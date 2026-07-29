@@ -10,6 +10,7 @@ on:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    if: ${{ hashFiles('.github/workflows/.workflow-pause') == '' }}
     environment: production
     steps:
       - name: Refresh deployed blocklists

@@ -284,10 +284,12 @@ RETENTION_DAYS=30 sudo bash ./deploy/scripts/backup.sh
 Workflows esperados:
 
 - `GDNS CI`: valida compose, API y dashboard.
-- `GDNS Images`: publica imagenes.
+- `GDNS Images`: publica el tag inmutable, escanea ARM64 y promueve `latest`
+  solo cuando no hay findings HIGH/CRITICAL.
 - `GDNS Deploy`: sube bundle y levanta stack.
 - `GDNS Blocklists Sync`: refresca listas remotas.
-- `GDNS Maintenance`: backup, cert renew, healthcheck y limpieza.
+- `GDNS Maintenance`: backup, cert renew, healthcheck, limpieza y re-escaneo
+  de las cuatro imagenes desplegadas.
 
 En `GDNS Deploy`, usa como `image_tag` el SHA completo del commit construido.
 Produccion no debe desplegar la etiqueta mutable `latest`.

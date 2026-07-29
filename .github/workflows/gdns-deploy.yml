@@ -14,6 +14,7 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    if: ${{ hashFiles('.github/workflows/.workflow-pause') == '' }}
     environment: production
     env:
       VM_HOST: ${{ secrets.VM_HOST }}

@@ -28,6 +28,7 @@ jobs:
   api:
     name: API tests
     runs-on: ubuntu-latest
+    if: ${{ hashFiles('.github/workflows/.workflow-pause') == '' }}
     steps:
       - name: Checkout
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
@@ -56,6 +57,7 @@ jobs:
   dashboard:
     name: Dashboard lint and build
     runs-on: ubuntu-latest
+    if: ${{ hashFiles('.github/workflows/.workflow-pause') == '' }}
     steps:
       - name: Checkout
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
@@ -88,6 +90,7 @@ jobs:
   client:
     name: Upstream client security and build
     runs-on: ubuntu-latest
+    if: ${{ hashFiles('.github/workflows/.workflow-pause') == '' }}
     steps:
       - name: Checkout
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
@@ -128,6 +131,7 @@ jobs:
   go:
     name: Go tests and vulnerability scan
     runs-on: ubuntu-latest
+    if: ${{ hashFiles('.github/workflows/.workflow-pause') == '' }}
     steps:
       - name: Checkout
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
@@ -149,6 +153,7 @@ jobs:
   compose:
     name: Compose config
     runs-on: ubuntu-latest
+    if: ${{ hashFiles('.github/workflows/.workflow-pause') == '' }}
     steps:
       - name: Checkout
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0

@@ -121,6 +121,11 @@ El environment acepta despliegues solo desde la rama `master`. No dupliques
 estos secretos en el scope general del repositorio ni habilites ramas de
 desarrollo en la politica de deployment.
 
+`GDNS Images` publica desde `master`, escanea el tag inmutable ARM64 con Trivy
+y solo entonces promueve `latest`. `GDNS Maintenance` vuelve a escanear cada
+semana los cuatro tags que Compose usa realmente en produccion; un finding HIGH
+o CRITICAL hace fallar el workflow sin detener los servicios.
+
 ## OCI
 
 En la Security List o NSG conserva solo los puertos que realmente se publican.
